@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h2>Users List from .NET API</h2>
+
+  @if (isLoading) {
+    <p>Loading users...</p>
+  } @else {
+    <p>Total users: {{ users_data.length }}</p>
+
+    <table class="table table-bordered table-striped mt-3">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (usr of users_data; track usr.id) {
+          <tr>
+            <td>{{ usr.id }}</td>
+            <td>{{ usr.name }}</td>
+            <td>{{ usr.email }}</td>
+            <td>{{ usr.phone }}</td>
+            <td>{{ usr.status }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h5>Debug JSON:</h5>
+    <pre>{{ users_data | json }}</pre>
+  }
+</div>

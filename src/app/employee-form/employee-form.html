@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2>Employee Form</h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="submitEmployee()">
+
+    <input class="form-control mb-2" placeholder="Name" formControlName="name">
+    @if (employeeForm.get('name')?.touched && employeeForm.get('name')?.invalid) {
+      <small class="text-danger">Name is required</small>
+    }
+
+    <input class="form-control mt-3 mb-2" placeholder="Email" formControlName="email">
+    @if (employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid) {
+      <small class="text-danger">Valid email is required</small>
+    }
+
+    <input class="form-control mt-3 mb-2" placeholder="Role" formControlName="role">
+    @if (employeeForm.get('role')?.touched && employeeForm.get('role')?.invalid) {
+      <small class="text-danger">Role is required</small>
+    }
+
+    <input type="number" class="form-control mt-3 mb-2" placeholder="Salary" formControlName="salary">
+    @if (employeeForm.get('salary')?.touched && employeeForm.get('salary')?.invalid) {
+      <small class="text-danger">Salary must be greater than 0</small>
+    }
+
+    <button class="btn btn-success mt-3" type="submit">Save Employee</button>
+  </form>
+</div>
